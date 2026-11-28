@@ -24,17 +24,9 @@ The entire pipeline compiles into a single native binary with **no Python runtim
 
 ## Architecture
 
-```text
-Pi Zero 2 W (civicsense-pi-stream)            Edge Node / Workstation (this client)
-┌──────────────────────────────┐              ┌────────────────────────────────────┐
-│  Arducam IMX335 CSI Sensor   │   HTTP       │  reqwest + tokio async stream      │
-│  rpicam-vid (MJPEG stdout)   │ ───────────► │  Incremental JPEG frame demuxer    │
-│  multipart/x-mixed-replace   │   MJPEG      │  YOLOv8n inference (Candle)        │
-└──────────────────────────────┘              │  Non-maximum suppression (COCO 80) │
-                                              │  Bounding-box overlay (imageproc)  │
-                                              │  Local frame export (output/)      │
-                                              └────────────────────────────────────┘
-```
+<p align="center">
+  <img src="assets/architecture.svg" alt="CivicSense Stream Client pure-Rust Candle pipeline architecture" width="960"/>
+</p>
 
 ### Technical Stack
 
