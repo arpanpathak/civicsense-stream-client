@@ -30,13 +30,36 @@ The entire pipeline compiles into a single native binary with **no Python runtim
 
 ### Technical Stack
 
-| Stage | Implementation |
-| :--- | :--- |
-| **Stream Ingestion** | `reqwest` + `tokio` + `futures-util` async byte stream |
-| **Neural Inference** | `candle-transformers` YOLOv8n (`safetensors` weights, pure Rust) |
-| **Post-Processing** | Confidence thresholding + IoU non-maximum suppression (80 COCO classes) |
-| **Visualization** | Bounding-box and label rendering via `imageproc` |
-| **Output** | Annotated JPEG frames written to `output/` |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="26%" align="left">Pipeline Stage</th>
+      <th width="74%" align="left">Implementation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><img src="https://img.shields.io/badge/1_·_Stream_Ingestion-1D4ED8?style=flat-square" alt="Stream Ingestion"/></td>
+      <td><code>reqwest</code> + <code>tokio</code> + <code>futures-util</code> async MJPEG byte stream</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.shields.io/badge/2_·_Neural_Inference-6D28D9?style=flat-square" alt="Neural Inference"/></td>
+      <td><code>candle-transformers</code> YOLOv8n (<code>safetensors</code> weights, pure Rust)</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.shields.io/badge/3_·_Post--Processing-B45309?style=flat-square" alt="Post-Processing"/></td>
+      <td>Confidence thresholding + IoU non-maximum suppression (80 COCO classes)</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.shields.io/badge/4_·_Visualization-0E7490?style=flat-square" alt="Visualization"/></td>
+      <td>Bounding-box and label rendering via <code>imageproc</code></td>
+    </tr>
+    <tr>
+      <td><img src="https://img.shields.io/badge/5_·_Output-047857?style=flat-square" alt="Output"/></td>
+      <td>Annotated JPEG frames written continuously to <code>output/</code></td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
